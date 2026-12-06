@@ -1,0 +1,16 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  api:
+    build: .
+    command: uvicorn jobqueue.api:app --host 0.0.0.0 --port 8000
+    environment: { REDIS_URL: "redis://redis:6379/0" }
+    ports: ["8000:8000"]
+    depends_on: [redis]
+  worker:
+    build: .
+    environment: { REDIS_URL: "redis://redis:6379/0" }
+    depends_on: [redis]
+    deploy:
+      replicas: 3   # scale out with: docker compose up --scale worker=6
