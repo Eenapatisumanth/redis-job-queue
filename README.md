@@ -30,7 +30,7 @@ A reliable background-job system built from scratch on Redis, in the spirit of C
 
 ```bash
 git clone https://github.com/Eenapatisumanth/redis-job-queue.git
-cd redis-job-queue/redis-job-queue
+cd redis-job-queue
 
 docker compose up --build --scale worker=3
 curl -X POST localhost:8000/jobs -H 'Content-Type: application/json' -H 'Idempotency-Key: welcome-42' \
